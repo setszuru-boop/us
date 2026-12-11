@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our pictures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #15101c;
+    --card: rgba(255, 255, 255, 0.06);
+    --pink: #ff8fb8;
+    --cream: #fdf0d5;
+    --ink: #2a3a39;
+    --text: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Fredoka", system-ui, sans-serif;
+    color: var(--text);
+    background: var(--night);
+    /* swap in your same background photo from index.html if you like */
+    /* background: linear-gradient(rgba(21,16,28,.85), rgba(21,16,28,.85)), url("background.jpg") center/cover fixed; */
+    padding: 32px 20px 80px;
+  }
+
+  .back {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff9ec4, #8a60fd);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(255, 111, 165, .35);
+    transition: transform .2s ease;
+  }
+  .back:hover { transform: translateY(-2px); }
+
+  header { text-align: center; margin: 24px auto 48px; max-width: 700px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; line-height: 1.1; }
+  header p { margin-top: 12px; font-family: "Caveat", cursive; font-size: 1.7rem; color: var(--pink); }
+
+  /* Polaroid wall */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .polaroid {
+    background: var(--cream);
+    padding: 14px 14px 10px;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .5);
+    cursor: pointer;
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform .25s ease, box-shadow .25s ease;
+    border: 0;
+    text-align: center;
+    font: inherit;
+  }
+  .polaroid:nth-child(4n+1) { --tilt: -3deg; }
+  .polaroid:nth-child(4n+2) { --tilt: 2deg; }
+  .polaroid:nth-child(4n+3) { --tilt: -1.5deg; }
+  .polaroid:nth-child(4n+4) { --tilt: 3deg; }
+  .polaroid:hover, .polaroid:focus-visible {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 20px 40px rgba(255, 111, 165, .35);
+    outline: none;
+  }
+
+  .polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #eadcc0;
+    border-radius: 2px;
+  }
+  .polaroid span {
+    display: block;
+    padding: 12px 4px 6px;
+    font-family: "Caveat", cursive;
+    font-size: 1.6rem;
+    color: var(--ink);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0;
+    display: none;
+    align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    background: rgba(10, 6, 14, .92);
+    z-index: 10;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(92vw, 900px);
+    max-height: 78vh;
+    border: 12px solid var(--cream);
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  }
+  .lightbox p { font-family: "Caveat", cursive; font-size: 2rem; color: var(--pink); }
+  .lightbox button {
+    position: absolute; top: 18px; right: 22px;
+    width: 44px; height: 44px;
+    border-radius: 50%; border: 0;
+    background: var(--pink); color: #fff;
+    font-size: 1.4rem; cursor: pointer;
+  }
+
+  footer { text-align: center; margin-top: 64px; font-family: "Caveat", cursive; font-size: 1.8rem; color: var(--pink); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+  <a class="back" href="index.html">← Back</a>
+
+  <header>
+    <h1>Our picturesssssssss</h1>
+    <p>gallery ng mga nigga</p>
+  </header>
+
+  
+  <main class="wall">
+    <button class="polaroid"><img src="1st.jpg" alt="Us together"><span>our pers picccc</span></button>
+    <button class="polaroid"><img src="hardware.jpg" alt="Us together"><span>hardware</span></button>
+    <button class="polaroid"><img src="bowl.jpg" alt="Us together"><span>my favorite day</span></button>
+    <button class="polaroid"><img src="us.jpg" alt="Us together"><span>poyoy and me</span></button>
+    <button class="polaroid"><img src="poy.jpg" alt="Us together"><span>I love you</span></button>
+    <button class="polaroid"><img src="chi.jpg" alt="Us together"><span>more to come</span></button>
+  </main>
+ 
+  <footer>I love you Marianne</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button id="close" aria-label="Close">✕</button>
+    <img id="big" src="" alt="">
+    <p id="cap"></p>
+  </div>
+
+<script>
+  const box = document.getElementById("lightbox");
+  const big = document.getElementById("big");
+  const cap = document.getElementById("cap");
+
+  document.querySelectorAll(".polaroid").forEach(p => {
+    p.addEventListener("click", () => {
+      big.src = p.querySelector("img").src;
+      cap.textContent = p.querySelector("span").textContent;
+      box.classList.add("open");
+    });
+  });
+
+  const closeBox = () => box.classList.remove("open");
+  document.getElementById("close").addEventListener("click", closeBox);
+  box.addEventListener("click", e => { if (e.target === box) closeBox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeBox(); });
+</script>
+</body>
+</html>
